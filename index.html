@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>BlueCore | Academia completa em São Bernardo do Campo</title>
+ <meta name="description" content="Academia BlueCore em São Bernardo do Campo: musculação, cardio, funcional, aulas coletivas, avaliação física e acompanhamento profissional. Agende uma aula experimental gratuita.">
+ <meta name="theme-color" content="#070B12">
+ <meta property="og:title" content="BlueCore | Academia completa em São Bernardo do Campo">
+ <meta property="og:description" content="Estrutura moderna, professores presentes e modalidades para todos os objetivos. Conheça a BlueCore e agende sua aula experimental gratuita.">
+ <meta property="og:type" content="website">
+ <meta property="og:locale" content="pt_BR">
+ <meta name="robots" content="index, follow">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070B12'/%3E%3Ctext x='16' y='23' font-family='Ubuntu,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23168BFF'%3EB%3C/text%3E%3C/svg%3E">
+ <!-- Fallback sem JS: marca o html como "js" o quanto antes; o estado escondido da animação só vale sob html.js -->
+ <script>document.documentElement.className+=" js";</script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+ <style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  :root{
+   --cor-marca:#168BFF;      /* azul principal */
+   --cor-marca-escura:#0069D9;  /* azul escuro para hover */
+   --cor-marca-clara:#66B7FF;   /* azul claro para acentos */
+   --tinta-escura:#06121F;    /* texto sobre o azul */
+   --fundo:#070B12;        /* preto azulado */
+   --fundo-alt:#0D1420;      /* seções alternadas */
+   --fundo-card:#111B2A;     /* cards azulados */
+   --borda:#21324A;        /* bordas discretas */
+   --texto:#F7FAFF;        /* branco principal */
+   --texto-suave:#B8C7DA;     /* texto secundário */
+  }
+  body{
+   font-family:'Ubuntu',sans-serif;
+   font-size:1.0625rem;
+   line-height:1.6;
+   color:var(--texto);
+   background:var(--fundo);
+  }
+  h1,h2,h3{line-height:1.15;font-weight:700;letter-spacing:-0.01em}
+  h1{font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.05;text-transform:uppercase;letter-spacing:0}
+  h2{font-size:clamp(1.6rem,3.5vw,2.4rem);text-transform:uppercase}
+  h3{font-size:1.2rem}
+  p{max-width:62ch}
+  .conteudo{max-width:1120px;margin-inline:auto;padding-inline:20px}
+  .secao{padding:48px 0}
+  section[id]{scroll-margin-top:84px}
+  @media (min-width:768px){.secao{padding:80px 0}}
+  .fundo-alt{background:var(--fundo-alt)}
+  .eyebrow{
+   font-size:.8125rem;font-weight:700;letter-spacing:.18em;
+   text-transform:uppercase;color:var(--cor-marca);margin-bottom:12px;
+  }
+  .secao-intro{color:var(--texto-suave);margin-top:12px;margin-bottom:8px}
+  .destaque{color:var(--cor-marca)}
+  :focus-visible{outline:3px solid var(--cor-marca);outline-offset:3px;border-radius:4px}
+  .faixa-cta-azul :focus-visible{outline-color:var(--tinta-escura)}
+
+  /* ============================================================
+    ANIMAÇÃO DE ENTRADA
+    - Anima SÓ transform e opacity (roda a 60fps, sem layout shift).
+    - Estado escondido só existe sob html.js: sem JS, nada fica invisível.
+    - Blocos abaixo do hero recebem a classe "visivel" via IntersectionObserver.
+    - Hero anima no load (classe "carregado" no body via JS).
+    - Stagger por --i (índice do item na seção), 80ms entre itens.
+    ============================================================ */
+  html.js .anima{
+   opacity:0;
+   transform:translateY(20px);
+   transition:opacity .6s cubic-bezier(0.16,1,0.3,1),transform .6s cubic-bezier(0.16,1,0.3,1);
+   transition-delay:calc(var(--i,0) * 80ms);
+   will-change:opacity,transform;
+  }
+  html.js .anima.visivel{
+   opacity:1;
+   transform:translateY(0);
+  }
+  /* Hero: parte de um estado já pintado e legível; anima no load, não segura o LCP */
+  html.js .hero .anima{
+   opacity:0;
+   transform:translateY(16px);
+   transition:opacity .55s cubic-bezier(0.16,1,0.3,1),transform .55s cubic-bezier(0.16,1,0.3,1);
+   transition-delay:calc(var(--i,0) * 90ms);
+  }
+  html.js body.carregado .hero .anima{
+   opacity:1;
+   transform:translateY(0);
+  }
+  /* Desliga TODA animação para quem pediu menos movimento: tudo estático e visível */
+  @media (prefers-reduced-motion: reduce){
+   html.js .anima,
+   html.js .hero .anima,
+   html.js body.carregado .hero .anima{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+   }
+  }
+
+  .promo-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:7px 11px;border:1px solid rgba(102,183,255,.35);border-radius:999px;background:rgba(22,139,255,.08);color:var(--cor-marca-clara);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+  /* Botões (área de toque mínima de 44px garantida pelo min-height) */
+  .btn{
+   display:inline-flex;align-items:center;justify-content:center;gap:10px;
+   min-height:48px;padding:12px 26px;border-radius:8px;
+   font-family:'Ubuntu',sans-serif;font-size:1rem;font-weight:700;
+   text-decoration:none;cursor:pointer;border:2px solid transparent;
+   text-transform:uppercase;letter-spacing:.03em;
+   transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
+  .btn svg{flex:none}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  @media (prefers-reduced-motion: reduce){.btn:hover{transform:none;box-shadow:none}}
+  .btn-primario{background:var(--cor-marca);color:var(--tinta-escura)}
+  .btn-primario:hover{background:var(--cor-marca-escura);color:var(--tinta-escura)}
+  .btn-vazado{border-color:rgba(242,243,245,.35);color:var(--texto);background:transparent}
+  .btn-vazado:hover{border-color:var(--cor-marca);color:var(--cor-marca);background:transparent}
+  .btn-escuro{background:var(--tinta-escura);color:#ffffff}
+  .btn-escuro:hover{background:#000000;color:#ffffff}
+
+  /* Topo */
+  .topo{
+   position:sticky;top:0;z-index:40;background:rgba(16,16,20,.94);
+   backdrop-filter:blur(6px);border-bottom:1px solid var(--borda);
+  }
+  .topo-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+  .logo{
+   display:inline-flex;align-items:center;gap:10px;min-height:44px;
+   text-decoration:none;color:var(--texto);font-weight:700;
+   text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem;
+  }
+  .logo svg{color:var(--cor-marca)}
+  .nav-menu{display:none;align-items:center;gap:8px}
+  @media (min-width:860px){.nav-menu{display:flex}}
+  .nav-menu a{
+   display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+   color:var(--texto-suave);text-decoration:none;font-size:.95rem;font-weight:500;
+   border-radius:6px;transition:color .2s ease;
+  }
+  .nav-menu a:hover{color:var(--cor-marca)}
+  .topo-acao{display:flex;align-items:center;gap:12px}
+  .btn-topo{padding:10px 18px;min-height:44px;font-size:.9375rem}
+  .esconde-mobile{display:none}
+  @media (min-width:520px){.esconde-mobile{display:inline}}
+
+  /* Hero */
+  .hero{
+   position:relative;
+   background:
+    radial-gradient(760px 420px at 92% 4%,rgba(22,139,255,.25),transparent 62%),
+    linear-gradient(180deg,#0d0d11 0%,var(--fundo) 100%);
+   color:var(--texto);
+   overflow:hidden;
+  }
+  .hero .eyebrow{color:var(--cor-marca-clara)}
+  .hero-grade{display:grid;gap:36px;align-items:center;padding:52px 0}
+  @media (min-width:900px){.hero-grade{grid-template-columns:1.08fr .92fr;gap:52px;padding:88px 0}}
+  .hero-apoio{color:var(--texto-suave);font-size:1.125rem;margin-top:20px}
+  .hero-botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-nota{color:var(--texto-suave);font-size:.9375rem;margin-top:16px}
+
+  /* Faixa de stats */
+  .stats{
+   display:grid;grid-template-columns:1fr;gap:14px;margin-top:40px;
+   border-top:1px solid var(--borda);padding-top:28px;
+  }
+  @media (min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat-num{font-size:1.6rem;font-weight:700;color:var(--cor-marca);line-height:1.1}
+  .stat-rot{color:var(--texto-suave);font-size:.9375rem;margin-top:2px}
+
+  /* Bloco reservado para foto (proporção fixa, sem layout shift) */
+  .foto-reservada{
+   position:relative;border-radius:14px;overflow:hidden;
+   aspect-ratio:4/3;
+   background:linear-gradient(135deg,#168BFF 0%,#071A33 100%);
+   display:flex;align-items:center;justify-content:center;
+   text-align:center;padding:20px;
+  }
+  .foto-reservada::after{
+   content:"";position:absolute;inset:10px;pointer-events:none;
+   border:2px dashed rgba(17,17,17,.5);border-radius:10px;
+  }
+  .foto-reservada span{color:var(--tinta-escura);font-weight:700;font-size:1rem;max-width:26ch}
+  .foto-reservada img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.86) contrast(1.08)}
+  .foto-reservada::after{content:"";position:absolute;inset:0;pointer-events:none;border:0;border-radius:inherit;background:linear-gradient(180deg,rgba(4,10,18,.04),rgba(4,10,18,.38)),linear-gradient(120deg,rgba(22,139,255,.13),transparent 54%)}
+  .foto-reservada.retrato{aspect-ratio:3/4}
+  .hero .foto-reservada{box-shadow:0 28px 70px rgba(0,0,0,.46),0 0 0 1px rgba(102,183,255,.18)}
+  .hero .foto-reservada::before{content:"BLUECORE";position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.18em;background:rgba(7,11,18,.72);padding:7px 10px;border-left:3px solid var(--cor-marca)}
+
+  /* Sobre + destaque */
+  .grade-sobre{display:grid;gap:28px;align-items:center;grid-template-columns:1fr;margin-top:32px}
+  @media (min-width:900px){.grade-sobre{grid-template-columns:1fr 1fr}}
+  .sobre-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sobre-texto p{color:var(--texto-suave);margin-top:12px}
+  .sobre-destaque{color:var(--cor-marca-clara);font-weight:500}
+
+  /* Programas (grid de cards com foto) */
+  .grade-programas{display:grid;gap:16px;margin-top:32px;grid-template-columns:1fr}
+  @media (min-width:600px){.grade-programas{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:960px){.grade-programas{grid-template-columns:repeat(3,1fr)}}
+  .programa{
+   background:var(--fundo-card);border:1px solid var(--borda);border-radius:14px;
+   overflow:hidden;display:flex;flex-direction:column;
+   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .programa:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.45);border-color:var(--cor-marca)}
+  @media (prefers-reduced-motion: reduce){.programa:hover{transform:none;box-shadow:none}}
+  .programa .foto-reservada{border-radius:0;aspect-ratio:16/10}
+  .programa-corpo{padding:20px 22px}
+  .programa-corpo h3{color:var(--texto)}
+  .programa-corpo p{color:var(--texto-suave);font-size:1rem;margin-top:8px}
+
+  /* Como funciona / tour */
+  .grade-tour{display:grid;gap:32px;align-items:center;grid-template-columns:1fr;margin-top:32px}
+  @media (min-width:900px){.grade-tour{grid-template-columns:1.1fr .9fr}}
+  .tour-video{
+   position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;
+   background:linear-gradient(135deg,#26272f 0%,#070B12 100%);
+   display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+   border:1px solid var(--borda);
+  }
+  .tour-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.58)}
+  .tour-video::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(22,139,255,.18),rgba(7,11,18,.32));pointer-events:none}
+  .tour-video .play,.tour-video .rotulo{z-index:2}
+  .tour-video .rotulo{
+   position:absolute;left:0;right:0;bottom:14px;
+   color:var(--texto-suave);font-weight:500;font-size:.9375rem;padding:0 16px;
+  }
+  .play{
+   width:74px;height:74px;border-radius:50%;background:var(--cor-marca);
+   display:flex;align-items:center;justify-content:center;
+   box-shadow:0 8px 24px rgba(0,0,0,.4);
+  }
+  .play svg{color:var(--tinta-escura);margin-left:4px}
+  .passos{list-style:none;counter-reset:passo;margin-top:8px}
+  .passos li{
+   counter-increment:passo;position:relative;padding:14px 0 14px 52px;
+   border-bottom:1px solid var(--borda);color:var(--texto-suave);
+  }
+  .passos li:last-child{border-bottom:none}
+  .passos li strong{color:var(--texto);display:block;font-size:1.0625rem}
+  .passos li::before{
+   content:counter(passo);position:absolute;left:0;top:14px;
+   width:34px;height:34px;border-radius:50%;
+   background:var(--cor-marca);color:var(--tinta-escura);
+   display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .tour-cta{margin-top:24px}
+
+  /* Planos */
+  .grade-planos{display:grid;gap:16px;margin-top:32px;grid-template-columns:1fr}
+  @media (min-width:900px){.grade-planos{grid-template-columns:repeat(3,1fr)}}
+  .plano{
+   background:var(--fundo-card);border:1px solid var(--borda);border-radius:14px;
+   padding:28px 24px;display:flex;flex-direction:column;gap:12px;
+   transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .plano:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  @media (prefers-reduced-motion: reduce){.plano:hover{transform:none;box-shadow:none}}
+  .plano h3{color:var(--texto);text-transform:uppercase;letter-spacing:.02em}
+  .plano-destaque{border-color:var(--cor-marca);background:#0D2038;box-shadow:0 0 0 1px var(--cor-marca) inset}
+  .selo{
+   align-self:flex-start;background:var(--cor-marca);color:var(--tinta-escura);
+   font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+   padding:5px 12px;border-radius:999px;
+  }
+  .preco{font-size:2rem;font-weight:700;color:var(--cor-marca);line-height:1.2}
+  .preco small{font-size:1rem;font-weight:500;color:var(--texto-suave)}
+  .plano-bullets{list-style:none;margin:4px 0;flex:1}
+  .plano-bullets li{
+   display:flex;gap:10px;align-items:flex-start;
+   color:var(--texto-suave);font-size:1rem;padding:6px 0;
+  }
+  .plano-bullets svg{color:var(--cor-marca);flex:none;margin-top:3px}
+
+  /* Treinadores */
+  .grade-treinadores{display:grid;gap:16px;margin-top:32px;grid-template-columns:1fr}
+  @media (min-width:560px){.grade-treinadores{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:960px){.grade-treinadores{grid-template-columns:repeat(4,1fr)}}
+  .treinador{
+   background:var(--fundo-card);border:1px solid var(--borda);border-radius:14px;
+   overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .treinador:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.45);border-color:var(--cor-marca)}
+  @media (prefers-reduced-motion: reduce){.treinador:hover{transform:none;box-shadow:none}}
+  .treinador .foto-reservada{border-radius:0;aspect-ratio:1/1}
+  .treinador-corpo{padding:18px 20px}
+  .treinador-corpo h3{color:var(--texto);font-size:1.05rem}
+  .treinador-corpo p{color:var(--texto-suave);font-size:.9375rem;margin-top:4px}
+
+  /* Faixa CTA forte (fundo azul) */
+  .faixa-cta-azul{background:var(--cor-marca);color:var(--tinta-escura)}
+  .faixa-cta-azul h2{color:var(--tinta-escura)}
+  .faixa-cta-azul .conteudo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .faixa-cta-azul p{margin-top:8px;font-size:1.0625rem;color:#06121F}
+
+  /* Depoimentos */
+  .grade-depoimentos{display:grid;gap:16px;margin-top:32px;grid-template-columns:1fr}
+  @media (min-width:900px){.grade-depoimentos{grid-template-columns:repeat(3,1fr)}}
+  .depoimento{
+   background:var(--fundo-card);border:1px solid var(--borda);border-radius:14px;padding:24px;
+   transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .depoimento:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  @media (prefers-reduced-motion: reduce){.depoimento:hover{transform:none;box-shadow:none}}
+  .depoimento .aspas{font-size:2.5rem;font-weight:700;color:var(--cor-marca);line-height:1;display:block}
+  .depoimento blockquote p{color:var(--texto-suave);font-size:1rem}
+  .depoimento figcaption{margin-top:16px;font-weight:700;font-size:.9375rem;color:var(--texto)}
+
+  /* Localização e horário */
+  .grade-info{display:grid;gap:16px;margin-top:32px;grid-template-columns:1fr}
+  @media (min-width:900px){.grade-info{grid-template-columns:1fr 1fr}}
+  .card-info{background:var(--fundo-card);border:1px solid var(--borda);border-radius:14px;padding:28px 24px}
+  .card-info h3{display:flex;align-items:center;gap:10px;color:var(--texto)}
+  .card-info h3 svg{color:var(--cor-marca);flex:none}
+  .horarios-lista{list-style:none;margin-top:16px}
+  .horarios-lista li{
+   display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;
+   padding:12px 0;border-bottom:1px solid var(--borda);font-size:1rem;
+  }
+  .horarios-lista li:last-child{border-bottom:none}
+  .horarios-lista .dia{font-weight:700;color:var(--texto)}
+  .info-destaque{color:var(--cor-marca-clara);font-weight:500}
+  .card-info address{font-style:normal;color:var(--texto-suave);margin-top:16px}
+  .card-info .btn{margin-top:20px}
+
+  /* Rodapé */
+  .rodape{background:#05080D;color:var(--texto);padding:48px 0 32px;border-top:1px solid var(--borda)}
+  .rodape-grade{display:grid;gap:32px;grid-template-columns:1fr}
+  @media (min-width:768px){.rodape-grade{grid-template-columns:repeat(3,1fr)}}
+  .rodape-titulo{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.875rem;margin-bottom:8px;color:var(--cor-marca)}
+  .rodape p{color:var(--texto-suave);font-size:.9375rem}
+  .rodape a{
+   display:inline-flex;align-items:center;gap:8px;min-height:44px;
+   color:var(--texto);text-decoration:none;font-size:.9375rem;
+  }
+  .rodape a:hover{color:var(--cor-marca)}
+  .rodape nav ul{list-style:none}
+  .rodape-base{
+   margin-top:40px;padding-top:20px;border-top:1px solid var(--borda);
+   display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
+   color:var(--texto-suave);font-size:.875rem;
+  }
+
+  /* Botão flutuante de WhatsApp */
+  .zap-flutuante{
+   position:fixed;right:16px;bottom:16px;z-index:50;
+   width:60px;height:60px;border-radius:50%;
+   background:var(--cor-marca);color:var(--tinta-escura);
+   display:flex;align-items:center;justify-content:center;
+   box-shadow:0 6px 18px rgba(0,0,0,.5);
+   transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
+  .zap-flutuante:hover{background:var(--cor-marca-escura);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.55)}
+  @media (prefers-reduced-motion: reduce){.zap-flutuante:hover{transform:none}}
+ </style>
+ <script type="application/ld+json">
+ {
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "BlueCore",
+  "description": "Academia completa com musculação, cardio, funcional e aulas coletivas em São Bernardo do Campo.",
+  "telephone": "+55 11 99999-9999",
+  "email": "contato@bluecoreacademia.com.br",
+  "priceRange": "R$ 109,90 a R$ 149,90",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Avenida Kennedy, 1.250 - Jardim do Mar",
+   "addressLocality": "São Bernardo do Campo",
+   "addressRegion": "SP",
+   "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "05:00",
+    "closes": "23:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Saturday",
+    "opens": "08:00",
+    "closes": "18:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": "Sunday",
+    "opens": "08:00",
+    "closes": "14:00"
+   }
+  ]
+ }
+ </script>
+</head>
+<body>
+
+ <header class="topo">
+  <div class="conteudo topo-linha">
+   <a class="logo anima" style="--i:0" href="#inicio">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+     <path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/>
+    </svg>
+    <span><strong class="destaque">Blue</strong>Core</span>
+   </a>
+   <nav class="nav-menu anima" style="--i:1" aria-label="Navegação principal">
+    <a href="#inicio">Início</a>
+    <a href="#programas">Programas</a>
+    <a href="#planos">Planos</a>
+    <a href="#localizacao">Contato</a>
+   </nav>
+   <div class="topo-acao anima" style="--i:2">
+    <a class="btn btn-primario btn-topo" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20BlueCore.">
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+     </svg>
+     <span>Aula grátis</span>
+    </a>
+   </div>
+  </div>
+ </header>
+
+ <main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+   <div class="conteudo hero-grade">
+    <div>
+     <span class="promo-badge anima" style="--i:0">Matrícula grátis neste mês</span>
+     <p class="eyebrow anima" style="--i:1">BlueCore • São Bernardo do Campo</p>
+     <h1 class="anima" style="--i:2"><span class="destaque">BlueCore</span>: sua força começa aqui</h1>
+     <p class="hero-apoio anima" style="--i:3">Estrutura completa para musculação, cardio, funcional e aulas coletivas, com professores presentes e treinos ajustados ao seu objetivo.</p>
+     <div class="hero-botoes anima" style="--i:4">
+      <a class="btn btn-primario" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20BlueCore.">
+       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+       </svg>
+       Agende sua aula experimental grátis
+      </a>
+      <a class="btn btn-vazado" href="#planos">Ver planos</a>
+     </div>
+     <p class="hero-nota anima" style="--i:5">Agende sua aula experimental gratuita, conheça a equipe e comece no seu ritmo.</p>
+     <div class="stats anima" style="--i:6">
+      <div>
+       <div class="stat-num">650+</div>
+       <div class="stat-rot">Alunos ativos</div>
+      </div>
+      <div>
+       <div class="stat-num">6 anos</div>
+       <div class="stat-rot">Anos de experiência</div>
+      </div>
+      <div>
+       <div class="stat-num">8</div>
+       <div class="stat-rot">Modalidades</div>
+      </div>
+     </div>
+    </div>
+    <div class="foto-reservada retrato anima" style="--i:7">
+     <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" alt="Área moderna de musculação da academia" fetchpriority="high">
+    </div>
+   </div>
+  </section>
+
+  <!-- SOBRE + DESTAQUE -->
+  <section class="secao fundo-alt" id="sobre">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Experiência BlueCore</p>
+    <h2 class="anima" style="--i:1">Estrutura moderna e orientação de verdade</h2>
+    <div class="grade-sobre">
+     <div class="sobre-fotos anima" style="--i:0">
+      <div class="foto-reservada retrato">
+     <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85" alt="Atleta treinando musculação" loading="lazy">
+    </div>
+      <div class="foto-reservada retrato">
+     <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=800&q=85" alt="Treino funcional em academia" loading="lazy">
+    </div>
+     </div>
+     <div class="sobre-texto anima" style="--i:1">
+      <p>A BlueCore une equipamentos modernos, ambiente organizado e acompanhamento próximo. Aqui, você recebe orientação para aprender os movimentos, ajustar cargas e evoluir com segurança desde o primeiro treino.</p>
+      <p>Nosso foco é construir uma rotina que funcione de verdade. Seja para ganhar força, melhorar o condicionamento, emagrecer ou voltar a se movimentar, cada aluno começa no próprio ritmo e acompanha sua evolução.</p>
+      <p class="sobre-destaque">Na primeira visita, nossa equipe entende seus objetivos e orienta o melhor ponto de partida para você.</p>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section class="secao" id="programas">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Programas</p>
+    <h2 class="anima" style="--i:1">Escolha o seu treino</h2>
+    <p class="secao-intro anima" style="--i:2">Modalidades pensadas para força, mobilidade, condicionamento e qualidade de vida.</p>
+    <div class="grade-programas">
+     <article class="programa anima" style="--i:0">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85" alt="Treino de musculação com pesos" loading="lazy">
+    </div>
+      <div class="programa-corpo">
+       <h3>Musculação</h3>
+       <p>Treino de força com orientação, do básico ao avançado, com carga ajustada a você.</p>
+      </div>
+     </article>
+     <article class="programa anima" style="--i:1">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85" alt="Pessoa realizando treino funcional" loading="lazy">
+    </div>
+      <div class="programa-corpo">
+       <h3>Funcional</h3>
+       <p>Condicionamento, mobilidade e variação de estímulo em treinos dinâmicos.</p>
+      </div>
+     </article>
+     <article class="programa anima" style="--i:2">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=900&q=85" alt="Treino de alta intensidade" loading="lazy">
+    </div>
+      <div class="programa-corpo">
+       <h3>Treino HIIT</h3>
+       <p>Treinos intervalados de alta intensidade, com progressões para diferentes níveis.</p>
+      </div>
+     </article>
+     <article class="programa anima" style="--i:3">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=85" alt="Personal trainer orientando aluno" loading="lazy">
+    </div>
+      <div class="programa-corpo">
+       <h3>Personal trainer</h3>
+       <p>Atendimento individual para metas específicas, técnica e evolução personalizada.</p>
+      </div>
+     </article>
+     <article class="programa anima" style="--i:4">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" alt="Aula coletiva de condicionamento físico" loading="lazy">
+    </div>
+      <div class="programa-corpo">
+       <h3>Mobilidade e alongamento</h3>
+       <p>Aulas para melhorar amplitude de movimento, recuperação e consciência corporal.</p>
+      </div>
+     </article>
+     <article class="programa anima" style="--i:5">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="Estrutura da academia para aula experimental" loading="lazy">
+    </div>
+      <div class="programa-corpo">
+       <h3>Aula experimental grátis</h3>
+       <p>Faça uma aula completa, conheça a estrutura e descubra qual plano combina com sua rotina.</p>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <!-- COMO FUNCIONA / TOUR -->
+  <section class="secao fundo-alt" id="como-funciona">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Como funciona</p>
+    <h2 class="anima" style="--i:1">Comece em 3 passos</h2>
+    <div class="grade-tour">
+     <div class="tour-video anima" style="--i:0" role="img" aria-label="Vista da estrutura da academia BlueCore">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" alt="Vista panorâmica de uma academia moderna" loading="lazy">
+      <div class="play" aria-hidden="true">
+       <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+       </svg>
+      </div>
+      <span class="rotulo">Conheça a estrutura da BlueCore</span>
+     </div>
+     <div class="anima" style="--i:1">
+      <ol class="passos">
+       <li>
+        <strong>Chame no WhatsApp</strong>
+        Toque no botão, envie uma mensagem e conte qual é o seu objetivo.
+       </li>
+       <li>
+        <strong>Escolha o melhor horário</strong>
+        A equipe sugere horários e modalidades que cabem na sua rotina.
+       </li>
+       <li>
+        <strong>Venha treinar</strong>
+        Você conhece o espaço, recebe orientação e decide com calma.
+       </li>
+      </ol>
+      <div class="tour-cta">
+       <a class="btn btn-primario" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20come%C3%A7ar%20pela%20aula%20experimental%20gr%C3%A1tis%20na%20BlueCore.">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        Começar pelo WhatsApp
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="secao" id="planos">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Planos</p>
+    <h2 class="anima" style="--i:1">Escolha o ritmo que cabe na sua rotina</h2>
+    <p class="secao-intro anima" style="--i:2">Todos os planos incluem treino orientado e acompanhamento da equipe.</p>
+    <div class="grade-planos">
+     <article class="plano anima" style="--i:0">
+      <h3>Plano Flex</h3>
+      <p class="preco">R$ 149,90 <small>/mês</small></p>
+      <ul class="plano-bullets">
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Sem fidelidade</li>
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Musculação e cardio</li>
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Treino orientado desde o primeiro dia</li>
+      </ul>
+      <a class="btn btn-vazado" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Plano%20Flex%20da%20BlueCore.">Escolher o Flex</a>
+     </article>
+     <article class="plano plano-destaque anima" style="--i:1">
+      <span class="selo">Mais escolhido</span>
+      <h3>Plano Performance</h3>
+      <p class="preco">R$ 129,90 <small>/mês</small></p>
+      <ul class="plano-bullets">
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Compromisso de 6 meses</li>
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Musculação, cardio e aulas coletivas</li>
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Avaliação física trimestral</li>
+      </ul>
+      <a class="btn btn-primario" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Plano%20Performance%20da%20BlueCore.">Escolher o Performance</a>
+     </article>
+     <article class="plano anima" style="--i:2">
+      <h3>Plano Total</h3>
+      <p class="preco">R$ 109,90 <small>/mês</small></p>
+      <ul class="plano-bullets">
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Compromisso de 12 meses</li>
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Todas as modalidades incluídas</li>
+       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6"/></svg> Avaliação física e treino atualizado</li>
+      </ul>
+      <a class="btn btn-vazado" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Plano%20Total%20da%20BlueCore.">Escolher o Total</a>
+     </article>
+    </div>
+    <p class="secao-intro anima" style="--i:3">Matrícula gratuita nos planos Performance e Total. Consulte condições e formas de pagamento.</p>
+   </div>
+  </section>
+
+  <!-- TREINADORES -->
+  <section class="secao fundo-alt" id="treinadores">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Equipe</p>
+    <h2 class="anima" style="--i:1">Quem vai treinar com você</h2>
+    <p class="secao-intro anima" style="--i:2">Profissionais preparados para orientar, corrigir movimentos e acompanhar sua evolução.</p>
+    <div class="grade-treinadores">
+     <article class="treinador anima" style="--i:0">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85" alt="Professor Lucas Mendes" loading="lazy">
+    </div>
+      <div class="treinador-corpo">
+       <h3>Lucas Mendes</h3>
+       <p>Musculação</p>
+      </div>
+     </article>
+     <article class="treinador anima" style="--i:1">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=700&q=85" alt="Professora Camila Rocha" loading="lazy">
+    </div>
+      <div class="treinador-corpo">
+       <h3>Camila Rocha</h3>
+       <p>Treino funcional e HIIT</p>
+      </div>
+     </article>
+     <article class="treinador anima" style="--i:2">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=85" alt="Professor Rafael Lima" loading="lazy">
+    </div>
+      <div class="treinador-corpo">
+       <h3>Rafael Lima</h3>
+       <p>Mobilidade e aulas coletivas</p>
+      </div>
+     </article>
+     <article class="treinador anima" style="--i:3">
+      <div class="foto-reservada">
+     <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=85" alt="Professora Juliana Alves" loading="lazy">
+    </div>
+      <div class="treinador-corpo">
+       <h3>Juliana Alves</h3>
+       <p>Personal trainer e avaliação física</p>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <!-- FAIXA CTA FORTE -->
+  <section class="secao faixa-cta-azul">
+   <div class="conteudo">
+    <div class="anima" style="--i:0">
+     <h2>Seu próximo treino começa aqui</h2>
+     <p>Agende sua aula experimental gratuita e conheça de perto a estrutura, a equipe e as modalidades da BlueCore.</p>
+    </div>
+    <a class="btn btn-escuro anima" style="--i:1" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20BlueCore.">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+     </svg>
+     Agendar aula experimental grátis
+    </a>
+   </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="secao" id="depoimentos">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Depoimentos</p>
+    <h2 class="anima" style="--i:1">Resultados que fazem parte da nossa rotina</h2>
+    <div class="grade-depoimentos">
+     <figure class="depoimento anima" style="--i:0">
+      <span class="aspas" aria-hidden="true">"</span>
+      <blockquote>
+       <p>“O ambiente é organizado, os professores acompanham de perto e consigo manter uma rotina de treino mesmo com pouco tempo.”</p>
+      </blockquote>
+      <figcaption>Marina Santos — aluna BlueCore</figcaption>
+     </figure>
+     <figure class="depoimento anima" style="--i:1">
+      <span class="aspas" aria-hidden="true">"</span>
+      <blockquote>
+       <p>“Comecei buscando condicionamento e encontrei um plano simples de seguir. A evolução ficou muito mais fácil de acompanhar.”</p>
+      </blockquote>
+      <figcaption>Diego Ribeiro — aluno BlueCore</figcaption>
+     </figure>
+     <figure class="depoimento anima" style="--i:2">
+      <span class="aspas" aria-hidden="true">"</span>
+      <blockquote>
+       <p>“As aulas em grupo deixaram o treino mais leve e me ajudaram a ganhar constância durante a semana.”</p>
+      </blockquote>
+      <figcaption>Fernanda Almeida — aluna BlueCore</figcaption>
+     </figure>
+    </div>
+   </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO E HORÁRIO -->
+  <section class="secao fundo-alt" id="localizacao">
+   <div class="conteudo">
+    <p class="eyebrow anima" style="--i:0">Conheça a BlueCore</p>
+    <h2 class="anima" style="--i:1">Localização e horário</h2>
+    <div class="grade-info">
+     <div class="card-info anima" style="--i:0">
+      <h3>
+       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+       </svg>
+       Horários
+      </h3>
+      <ul class="horarios-lista">
+       <li><span class="dia">Segunda a sexta</span> <span class="info-destaque">05h às 23h</span></li>
+       <li><span class="dia">Sábado</span> <span class="info-destaque">08h às 18h</span></li>
+       <li><span class="dia">Domingo</span> <span class="info-destaque">08h às 14h</span></li>
+      </ul>
+     </div>
+     <div class="card-info anima" style="--i:1">
+      <h3>
+       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+       </svg>
+       Onde estamos
+      </h3>
+      <address>
+       São Bernardo do Campo, SP<br>
+       <span class="info-destaque">Avenida Kennedy, 1.250 — Jardim do Mar, São Bernardo do Campo, SP</span>
+      </address>
+      <a class="btn btn-vazado" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Kennedy+1250+Jardim+do+Mar+Sao+Bernardo+do+Campo" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a>
+     </div>
+    </div>
+   </div>
+  </section>
+
+ </main>
+
+ <footer class="rodape">
+  <div class="conteudo">
+   <div class="rodape-grade">
+    <div>
+     <p class="rodape-titulo">BlueCore</p>
+     <p>Musculação, cardio, funcional e aulas coletivas com acompanhamento em São Bernardo do Campo.</p>
+    </div>
+    <div>
+     <p class="rodape-titulo">Contato</p>
+     <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BlueCore.">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      WhatsApp
+     </a>
+     <p>Telefone: <span class="info-destaque">(11) 99999-9999</span></p>
+     <p>E-mail: <span class="info-destaque">contato@bluecoreacademia.com.br</span></p>
+     <p>Instagram: <span class="info-destaque">@bluecoreacademia</span></p>
+    </div>
+    <nav aria-label="Atalhos do rodapé">
+     <p class="rodape-titulo">Atalhos</p>
+     <ul>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#localizacao">Localização e horário</a></li>
+     </ul>
+    </nav>
+   </div>
+   <div class="rodape-base">
+<p>São Bernardo do Campo — SP</p>
+<p>© 2026 BlueCore. Todos os direitos reservados.</p>
+   </div>
+  </div>
+ </footer>
+
+ <a class="zap-flutuante" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20gr%C3%A1tis%20na%20BlueCore." aria-label="Chamar a BlueCore no WhatsApp e agendar aula experimental gratuita">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+ </a>
+
+ <script>
+  // Animação de entrada, sem biblioteca. Só transform/opacity, zero layout shift.
+  (function(){
+   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+   // Hero anima no load (cascata rápida). Sem esperar scroll.
+   // requestAnimationFrame garante que o estado inicial já foi pintado antes de transitar.
+   requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+     document.body.classList.add('carregado');
+    });
+   });
+
+   // Se o usuário pediu menos movimento, mostra tudo estático e não observa nada.
+   if(reduz){
+    var todos = document.querySelectorAll('.anima');
+    for(var i=0;i<todos.length;i++){ todos[i].classList.add('visivel'); }
+    return;
+   }
+
+   // Blocos abaixo do hero: entram na viewport via IntersectionObserver.
+   var alvos = document.querySelectorAll('main .secao .anima, .rodape .anima');
+   if(!('IntersectionObserver' in window)){
+    for(var j=0;j<alvos.length;j++){ alvos[j].classList.add('visivel'); }
+    return;
+   }
+   var obs = new IntersectionObserver(function(entradas, observador){
+    entradas.forEach(function(e){
+     if(e.isIntersecting){
+      e.target.classList.add('visivel');
+      observador.unobserve(e.target);
+     }
+    });
+   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+   for(var k=0;k<alvos.length;k++){ obs.observe(alvos[k]); }
+  })();
+ </script>
+
+</body>
+</html>
